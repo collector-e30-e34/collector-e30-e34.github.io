@@ -5,314 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E34 · Sterlingsilber — ZWEI Garage</title>
 <meta name="description" content="BMW E34 technical file: schematic, straight-six and V8 engines, ZF and Getrag gearboxes, chassis, wheel styles, design notes and gallery.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317191C'/%3E%3Cg fill='none' stroke='%23F1EFE8' stroke-width='1.6'%3E%3Ccircle cx='6' cy='16' r='3.6'/%3E%3Ccircle cx='13.4' cy='16' r='2.8'/%3E%3Ccircle cx='18.6' cy='16' r='2.8'/%3E%3Ccircle cx='26' cy='16' r='3.6'/%3E%3C/g%3E%3Cpath d='M3 24h26' stroke='%23C2A878'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#17191C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-/* ================================================================
-   ZWEI — an E30 & E34 garage
-   Palette
-   anthrazit  #17191C   page ground (E34 world)
-   alpinweiss #F1EFE8   paper panel (E30 world)
-   sterling   #A9AEB5   metallic silver
-   blaupause  #8FB4C7   blueprint line
-   messing    #C2A878   single warm accent (brass)
-   hairline   #34383D / #D8D4C8
-   ================================================================ */
-
-:root{
-  --anthrazit:#17191C;
-  --anthrazit-2:#1E2125;
-  --alpinweiss:#F1EFE8;
-  --alpinweiss-2:#E9E6DC;
-  --sterling:#A9AEB5;
-  --sterling-panel:#999FA6;
-  --sterling-dim:#7C8189;
-  --ink-dim:#54585D;
-  --blaupause:#8FB4C7;
-  --blaupause-deep:#2E5468;
-  --messing:#C2A878;
-  --messing-deep:#7C6134;
-  --line-dark:#34383D;
-  --line-light:#D8D4C8;
-  --ink:#1B1D20;
-  --max:1180px;
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-
-body{
-  background:var(--sterling);
-  color:var(--ink);
-  font-family:"Archivo",system-ui,sans-serif;
-  font-size:16px;line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-}
-
-::selection{background:var(--messing);color:var(--ink)}
-
-a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid var(--blaupause-deep);outline-offset:3px}
-img{max-width:100%;display:block}
-
-/* ---------- type roles ---------- */
-.display{
-  font-family:"Archivo",sans-serif;
-  font-variation-settings:"wdth" 125;
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:.02em;
-  line-height:1.02;
-}
-.eyebrow{
-  font-family:"IBM Plex Mono",monospace;
-  font-size:.72rem;
-  text-transform:uppercase;
-  letter-spacing:.26em;
-  color:var(--ink-dim);
-}
-.mono{font-family:"IBM Plex Mono",monospace}
-
-/* ---------- header ---------- */
-header.site{
-  position:sticky;top:0;z-index:50;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:.85rem 1.5rem;
-  background:color-mix(in srgb,var(--sterling) 88%,transparent);
-  backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line-dark);
-}
-header.site .mark{
-  font-family:"Archivo";font-variation-settings:"wdth" 125;
-  font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;
-}
-header.site .mark span{color:var(--blaupause-deep)}
-header.site nav{display:flex;gap:1.6rem;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
-header.site nav a{color:var(--ink-dim);border-bottom:1px solid transparent;padding-bottom:2px}
-header.site nav a:hover,header.site nav a[aria-current]{color:var(--ink);border-color:var(--messing-deep)}
-
-/* ---------- section scaffolding ---------- */
-.wrap{max-width:var(--max);margin:0 auto;padding:0 1.5rem}
-section.block{padding:6.5rem 0;border-bottom:1px solid var(--line-dark)}
-.block-head{display:flex;align-items:baseline;gap:1.25rem;margin-bottom:3rem;flex-wrap:wrap}
-.block-head h2{font-size:clamp(1.5rem,3.2vw,2.2rem)}
-.block-head .rule{flex:1;height:1px;background:var(--line-dark);min-width:60px}
-.block-head .tag{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--blaupause-deep);letter-spacing:.18em}
-
-/* light panels (E30 paper world) */
-.paper{background:var(--alpinweiss);color:var(--ink)}
-.paper section.block{border-color:var(--line-light)}
-.paper .block-head .rule{background:var(--line-light)}
-.paper .eyebrow{color:#8B867A}
-
-/* ---------- spec sheet (Technische Daten) ---------- */
-table.daten{
-  width:100%;border-collapse:collapse;
-  font-family:"IBM Plex Mono",monospace;font-size:.82rem;
-}
-table.daten caption{
-  text-align:left;font-family:"Archivo";font-variation-settings:"wdth" 125;
-  font-weight:600;text-transform:uppercase;letter-spacing:.12em;
-  font-size:.9rem;padding-bottom:.9rem;border-bottom:3px double var(--line-dark);
-}
-.paper table.daten caption{border-color:var(--line-light)}
-table.daten th,table.daten td{
-  text-align:left;padding:.7rem .85rem;vertical-align:top;
-  border-top:1px solid var(--line-dark);
-}
-.paper table.daten th,.paper table.daten td{border-color:var(--line-light)}
-table.daten thead th{
-  font-size:.68rem;text-transform:uppercase;letter-spacing:.16em;
-  color:var(--ink-dim);border-top:none;padding-top:0;
-}
-table.daten td:last-child,table.daten th:last-child{text-align:right}
-table.daten tr:hover td{background:color-mix(in srgb,var(--messing) 14%,transparent)}
-table.daten .hi{color:var(--messing-deep)}
-
-/* two-column spec layout */
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
-@media (max-width:800px){.cols{grid-template-columns:1fr}}
-
-/* prose */
-.prose{max-width:60ch;font-weight:350;line-height:1.75;color:color-mix(in srgb,currentColor 82%,transparent)}
-.prose p+p{margin-top:1rem}
-.prose strong{color:currentColor}
-
-/* ---------- schema figure ---------- */
-figure.schema{padding:2.5rem 0 1rem}
-figure.schema svg{width:100%;height:auto}
-figure.schema figcaption{
-  font-family:"IBM Plex Mono",monospace;font-size:.7rem;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);
-  margin-top:1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;
-}
-
-/* ---------- schema photo frame ---------- */
-.schema-photo{position:relative;border:1px solid var(--line-dark);padding:1.6rem;background:var(--sterling-panel)}
-.paper .schema-photo{border-color:var(--line-light);background:var(--alpinweiss-2)}
-.schema-photo img{width:100%;height:auto;display:block}
-.schema-photo.natural{display:flex;justify-content:center}
-.schema-photo.natural img{width:auto;max-width:100%;height:auto}
-.schema-photo i{position:absolute;width:11px;height:11px;border:1px solid var(--blaupause-deep);opacity:.8}
-.schema-photo i:nth-child(1){top:-1px;left:-1px;border-right:none;border-bottom:none}
-.schema-photo i:nth-child(2){top:-1px;right:-1px;border-left:none;border-bottom:none}
-.schema-photo i:nth-child(3){bottom:-1px;left:-1px;border-right:none;border-top:none}
-.schema-photo i:nth-child(4){bottom:-1px;right:-1px;border-left:none;border-top:none}
-.dim-line{display:flex;align-items:center;gap:.75rem;margin-top:1.1rem;
-  font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.18em;color:var(--blaupause-deep)}
-.dim-line .rule{flex:1;height:1px;background:var(--blaupause-deep);opacity:.45}
-.sheet .schema-photo{padding:1rem}
-
-/* ---------- gallery ---------- */
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-@media (max-width:800px){.gallery{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.gallery{grid-template-columns:1fr}}
-.gallery figure{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sterling-panel);content-visibility:auto;contain-intrinsic-size:400px 300px}
-.paper .gallery figure{background:var(--alpinweiss-2)}
-.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.gallery figure:hover img{transform:scale(1.03)}
-.gallery figure.empty{
-  border:1px dashed var(--ink-dim);
-  display:flex;align-items:center;justify-content:center;
-}
-.gallery figure.empty::after{
-  content:attr(data-slot);
-  font-family:"IBM Plex Mono",monospace;font-size:.68rem;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);
-  text-align:center;padding:1rem;
-}
-.gallery figure.empty img{display:none}
-
-/* ---------- colour swatches ---------- */
-.swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1.5rem 1.1rem}
-.swatch .chip{aspect-ratio:1/1;border:1px solid var(--line-dark)}
-.swatch.this-car .chip{outline:2px solid var(--messing-deep);outline-offset:3px}
-.swatch .label{margin-top:.6rem;font-family:"IBM Plex Mono",monospace}
-.swatch .name{font-size:.72rem;letter-spacing:.03em;display:block}
-.swatch .code{font-size:.66rem;color:var(--ink-dim);display:block;margin-top:.2rem}
-.swatch .years{font-size:.62rem;color:var(--ink-dim);display:block;margin-top:.1rem}
-.swatch.this-car .name{color:var(--messing-deep)}
-
-/* ---------- trivia / fact cards ---------- */
-.fact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.2rem 1.5rem}
-.fact{padding:1.2rem 1.4rem;border-left:2px solid var(--messing-deep);background:color-mix(in srgb,var(--messing-deep) 10%,transparent)}
-.fact .tag{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--messing-deep);margin-bottom:.55rem}
-.fact p{font-size:.88rem;line-height:1.65}
-
-/* ---------- footer ---------- */
-footer.site{
-  padding:3rem 1.5rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-  font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-dim);
-}
-footer.site a{border-bottom:1px solid var(--line-dark)}
-footer.site a:hover{color:var(--ink);border-color:var(--messing-deep)}
-
-/* ---------- reveal on scroll (subtle, single effect) ---------- */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
-
-/* ---------- chassis plate ---------- */
-.plakette{
-  display:inline-block;position:relative;
-  border:1px solid var(--ink-dim);
-  padding:1.2rem 2.4rem;margin:1.6rem 0;
-  font-family:"IBM Plex Mono",monospace;
-  background:linear-gradient(145deg,color-mix(in srgb,var(--ink) 10%,transparent),transparent 60%);
-}
-.plakette .fz{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:.45rem}
-.plakette .nr{font-size:clamp(.95rem,2.6vw,1.35rem);letter-spacing:.28em;font-weight:600;color:var(--ink)}
-.plakette i{position:absolute;width:7px;height:7px;border:1px solid var(--ink-dim);border-radius:50%}
-.plakette i:nth-child(1){top:6px;left:6px}
-.plakette i:nth-child(2){top:6px;right:6px}
-.plakette i:nth-child(3){bottom:6px;left:6px}
-.plakette i:nth-child(4){bottom:6px;right:6px}
-
-/* ---------- multi-view drawing sheet ---------- */
-.sheet{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2rem;align-items:end;padding:2rem 0 0}
-@media (max-width:800px){.sheet{grid-template-columns:1fr}}
-.sheet svg{width:100%;height:auto}
-.sheet-cap{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-top:1.4rem;
-  font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
-
-.car-hero{padding:4.5rem 0 2rem;border-bottom:1px solid var(--line-dark)}
-.car-hero h1{font-size:clamp(2.8rem,7vw,5rem)}
-.car-hero .meta{display:flex;gap:2rem;flex-wrap:wrap;margin-top:1rem}
-
-/* ---------- car section tabs ---------- */
-.car-tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.8rem}
-.car-tabs a{
-  font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
-  padding:.65rem 1.2rem;border:1px solid var(--line-dark);color:var(--ink-dim);
-  transition:background .2s ease,color .2s ease,border-color .2s ease;
-}
-.car-tabs a:hover{color:var(--ink);border-color:var(--messing-deep)}
-.car-tabs a[aria-current]{background:var(--messing-deep);color:var(--alpinweiss);border-color:var(--messing-deep)}
-</style>
+<link rel="stylesheet" href="assets/css/zwei.css">
 </head>
-<body>
+<body class="t-sterling">
 
+<a class="skip" href="#main">Skip to content</a>
 <header class="site">
-  <a class="mark" href="index.html">ZWEI<span>·</span>GARAGE</a>
-  <nav>
-    <a href="e30.html">E30</a>
-    <a href="e34.html" aria-current="page">E34</a>
-    <a href="diffs.html">Diffs</a>
-    <a href="history.html">History</a>
-    <a href="index.html">Index</a>
+  <a class="mark" href="index.html" aria-label="ZWEI Garage, home"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="4.2" cy="12" r="3"/><circle cx="10.4" cy="12" r="2.4"/><circle cx="13.6" cy="12" r="2.4"/><circle cx="19.8" cy="12" r="3"/></g></svg>ZWEI<span>·</span>GARAGE</a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+  <nav id="site-nav" aria-label="Main">
+    <a href="index.html"><span class="n">00</span>Index</a>
+    <a href="e30.html"><span class="n">01</span>E30</a>
+    <a href="e34.html" aria-current="page"><span class="n">02</span>E34</a>
+    <a href="e34-restoration.html"><span class="n">02b</span>Restoration</a>
+    <a href="diffs.html"><span class="n">03</span>Diffs</a>
+    <a href="history.html"><span class="n">04</span>History</a>
   </nav>
+  <span class="tacho" aria-hidden="true"></span>
 </header>
 
-<div class="car-hero">
+<main id="main">
+
+<div class="car-hero blueprint">
   <div class="wrap">
-    <div class="eyebrow">Akte 02 · 5er Reihe · 1988 – 1996</div>
+    <div class="eyebrow hero-kicker">Akte 02 · 5er Reihe · 1988 – 1996</div>
     <h1 class="display">E34 · Sterlingsilber</h1>
     <div class="meta eyebrow">
       <span>520i · Typschlüssel HB51</span><span>Sterlingsilber metallic · Code 244</span><span>Limousine · Werk Dingolfing</span>
     </div>
-    <nav class="car-tabs" aria-label="E34 sections">
-      <a href="e34.html" aria-current="page">Overview</a>
-      <a href="e34.html#farben">Colours</a>
-      <a href="e34.html#kuriositaeten">Trivia</a>
-      <a href="e34.html#galerie">Gallery</a>
-      <a href="e34-restoration-videos.html">Videos — Restoration</a>
-      <a href="e34-restoration.html">Photos — Restoration</a>
+    <nav class="car-tabs" aria-label="E34 file">
+      <a href="e34.html" aria-current="page">Technical file</a>
+      <a href="e34-restoration.html">Restoration photos<span class="c">203</span></a>
+      <a href="e34-restoration-videos.html">Restoration videos<span class="c">16</span></a>
     </nav>
+    <dl class="kenn reveal">
+      <div class="hi"><dt>Motor</dt><dd>M50B20<small>24v</small></dd></div>
+      <div><dt>Leistung</dt><dd>110<small>kW / 150 hp</small></dd></div>
+      <div><dt>Radstand</dt><dd>2 761<small>mm</small></dd></div>
+      <div><dt>Lochkreis</dt><dd>5 × 120</dd></div>
+      <div><dt>Getriebe</dt><dd>Getrag 260<small>5-sp</small></dd></div>
+      <div><dt>Lack</dt><dd>244<small>Sterlingsilber</small></dd></div>
+    </dl>
     <figure class="schema reveal" style="color:var(--ink)">
-      <div class="schema-photo natural">
+      <div class="schema-photo">
         <i></i><i></i><i></i><i></i>
-        <img src="photos/e34/images_restoration/e34_front_photo.png" alt="BMW E34 front view photo" loading="lazy" decoding="async">
+        <img src="photos/e34/gallery/thumbs/0.jpeg" alt="BMW E34 front three-quarter at sunset over open farmland" fetchpriority="high" decoding="async">
       </div>
       <div class="dim-line"><span class="rule"></span><span>BREITE 1 751 MM</span><span class="rule"></span></div>
-      <figcaption><span>Fig. 2 — Vorderansicht / front view</span></figcaption>
+      <figcaption><span>Fig. 2 — Vorderansicht / front three-quarter, golden hour</span></figcaption>
     </figure>
-    <div class="sheet reveal" style="color:var(--ink)">
-      <div class="schema-photo">
-        <i></i><i></i><i></i><i></i>
-        <img src="photos/e34/images_restoration/blueprint_plan.png" alt="BMW E34 plan view technical blueprint" loading="lazy" decoding="async">
-      </div>
-      <div class="schema-photo">
-        <i></i><i></i><i></i><i></i>
-        <img src="photos/e34/images_restoration/blueprint_lateral.png" alt="BMW E34 side profile technical blueprint" loading="lazy" decoding="async">
-      </div>
-      <div class="schema-photo">
-        <i></i><i></i><i></i><i></i>
-        <img src="photos/e34/images_restoration/blueprint_rear.png" alt="BMW E34 rear view technical blueprint" loading="lazy" decoding="async">
-      </div>
+    <div class="sheet blueprint reveal">
+      <div class="view"><img src="photos/e34/blueprints/side.png" alt="BMW E34 side view, technical drawing" loading="lazy" decoding="async"><span>Fig. 3 — Seitenansicht / side</span></div>
+      <div class="view"><img src="photos/e34/blueprints/front.png" alt="BMW E34 front view, technical drawing" loading="lazy" decoding="async"><span>Fig. 4 — Vorderansicht / front</span></div>
+      <div class="view"><img src="photos/e34/blueprints/plan.png" alt="BMW E34 plan view, technical drawing" loading="lazy" decoding="async"><span>Fig. 5 — Draufsicht / plan</span></div>
+      <div class="view"><img src="photos/e34/blueprints/rear.png" alt="BMW E34 rear view, technical drawing" loading="lazy" decoding="async"><span>Fig. 6 — Heckansicht / rear</span></div>
+      <span class="stamp">Blatt 1 / 1 · M 1:50</span>
     </div>
-    <div class="sheet-cap">
-      <span>Fig. 3 — Draufsicht / plan · Fig. 4 — Seitenansicht / side · Fig. 5 — Heckansicht / rear</span>
-      <span>Blueprint: Hamster3D</span>
-    </div>
+    <div class="sheet-cap"><span>Four-view drawing · Hamster3D plate</span><span>Blueprint: Hamster3D</span></div>
   </div>
 </div>
 
+
+<nav class="subnav" aria-label="Sections"><div class="wrap"><a href="#exemplar"><span class="n">02</span>Exemplar</a><a href="#motor"><span class="n">03</span>Motor</a><a href="#getriebe"><span class="n">04</span>Getriebe</a><a href="#fahrwerk"><span class="n">05</span>Fahrwerk</a><a href="#raeder"><span class="n">06</span>Räder</a><a href="#design"><span class="n">07</span>Design</a><a href="#farben"><span class="n">08</span>Farben</a><a href="#kuriositaeten"><span class="n">09</span>Kuriositäten</a><a href="#galerie"><span class="n">10</span>Galerie</a></div></nav>
 
 <section class="block" id="exemplar">
   <div class="wrap">
@@ -331,7 +90,7 @@ footer.site a:hover{color:var(--ink);border-color:var(--messing-deep)}
         <div class="plakette" aria-label="Chassis number plate">
           <i></i><i></i><i></i><i></i>
           <div class="fz">Fahrgestell-Nr.</div>
-          <div class="nr">WBAHB51080GG31255</div>
+          <div class="nr">WBA<b>HB51</b>080GG31255</div>
         </div>
       </div>
       <table class="daten reveal">
@@ -357,14 +116,14 @@ footer.site a:hover{color:var(--ink);border-color:var(--messing-deep)}
     <div class="block-head reveal">
       <span class="tag">03</span><h2 class="display">Motor</h2><span class="rule"></span><span class="eyebrow">Engines</span>
     </div>
-    <div class="prose reveal" style="margin-bottom:2.5rem">
+    <div class="prose reveal mb-m">
       <p>The E34 engine bay is a museum of BMW's best decade: it opened with the
       <strong>M20</strong> and big-block <strong>M30</strong> sixes, switched mid-life to the twin-cam
       <strong>M50</strong> (gaining VANOS variable timing from late 1992), and from 1992 the
       <strong>M60 V8</strong> arrived in 3.0 and 4.0 litre form. Diesels got the M21 and the
       excellent M51 tds.</p>
     </div>
-    <table class="daten reveal">
+    <div class="table-scroll"><table class="daten reveal">
       <caption>Motorenprogramm</caption>
       <thead><tr><th>Model</th><th>Engine</th><th>Layout</th><th>Displacement</th><th>Output</th></tr></thead>
       <tbody>
@@ -378,7 +137,7 @@ footer.site a:hover{color:var(--ink);border-color:var(--messing-deep)}
         <tr><td>525tds</td><td>M51D25</td><td>I6 turbodiesel</td><td>2 498 cc</td><td>143 hp</td></tr>
         <tr><td>M5</td><td>S38B36 / B38</td><td>I6, DOHC 24v</td><td>3.6 / 3.8 l</td><td>315 / 340 hp</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </div>
 </section>
 
@@ -397,11 +156,11 @@ footer.site a:hover{color:var(--ink);border-color:var(--messing-deep)}
         <p>All of it feeds a 188 mm or 210 mm differential. LSD was a rare
         factory option on the sixes, standard at 25 % lock on the M5. The
         full cross-model diff picture, LSD or open, is on the
-        <a href="diffs.html#fuenfer" style="border-bottom:1px solid var(--messing-deep)">Diffs page</a>.</p>
+        <a href="diffs.html#fuenfer">Diffs page</a>.</p>
       </div>
     </div>
     <div>
-      <table class="daten reveal" style="margin-top:1rem">
+      <table class="daten reveal mt-s">
         <caption>Kraftübertragung</caption>
         <thead><tr><th>Unit</th><th>Type</th><th>Fitted to</th></tr></thead>
         <tbody>
@@ -464,7 +223,7 @@ footer.site a:hover{color:var(--ink);border-color:var(--messing-deep)}
         for the elegant, and the M-System "throwing stars" for the brave.</p>
       </div>
     </div>
-    <table class="daten reveal" style="margin-top:1rem">
+    <table class="daten reveal mt-s">
       <caption>Radkatalog</caption>
       <thead><tr><th>Wheel</th><th>Size</th><th>Note</th></tr></thead>
       <tbody>
@@ -498,7 +257,7 @@ footer.site a:hover{color:var(--ink);border-color:var(--messing-deep)}
     <div class="block-head reveal">
       <span class="tag">08</span><h2 class="display">Farben</h2><span class="rule"></span><span class="eyebrow">Lackierungen</span>
     </div>
-    <div class="prose reveal" style="margin-bottom:2.5rem">
+    <div class="prose reveal mb-m">
       <p>The E34's colour book ran from restrained solids to deep, cool
       metallics — a natural fit for the car's machined, wedge-shaped surfacing.
       A dozen highlights below. Swatches are close approximations only: no
@@ -506,7 +265,7 @@ footer.site a:hover{color:var(--ink);border-color:var(--messing-deep)}
     </div>
     <div class="swatch-grid reveal">
       <div class="swatch this-car">
-        <div class="chip" style="background:#A9AEB5"></div>
+        <div class="chip met" style="background:#A9AEB5"></div>
         <div class="label"><span class="name">Sterlingsilber met.</span><span class="code">Code 244 · metallic</span><span class="years">this car</span></div>
       </div>
       <div class="swatch">
@@ -518,35 +277,35 @@ footer.site a:hover{color:var(--ink);border-color:var(--messing-deep)}
         <div class="label"><span class="name">Schwarz</span><span class="code">Code 086 · solid</span></div>
       </div>
       <div class="swatch">
-        <div class="chip" style="background:#202126"></div>
+        <div class="chip met" style="background:#202126"></div>
         <div class="label"><span class="name">Diamantschwarz met.</span><span class="code">Code 181 · metallic</span></div>
       </div>
       <div class="swatch">
-        <div class="chip" style="background:#9A9D9C"></div>
+        <div class="chip met" style="background:#9A9D9C"></div>
         <div class="label"><span class="name">Granitsilber met.</span><span class="code">Code 237 · metallic</span></div>
       </div>
       <div class="swatch">
-        <div class="chip" style="background:#7E2A28"></div>
+        <div class="chip met" style="background:#7E2A28"></div>
         <div class="label"><span class="name">Calypsorot met.</span><span class="code">Code 252 · metallic</span></div>
       </div>
       <div class="swatch">
-        <div class="chip" style="background:#1E3A68"></div>
+        <div class="chip met" style="background:#1E3A68"></div>
         <div class="label"><span class="name">Royalblau met.</span><span class="code">Code 198 · metallic</span></div>
       </div>
       <div class="swatch">
-        <div class="chip" style="background:#2C5240"></div>
+        <div class="chip met" style="background:#2C5240"></div>
         <div class="label"><span class="name">Malachitgrün met.</span><span class="code">Code 205 · metallic</span></div>
       </div>
       <div class="swatch">
-        <div class="chip" style="background:#C7B48E"></div>
+        <div class="chip met" style="background:#C7B48E"></div>
         <div class="label"><span class="name">Kaschmirbeige met.</span><span class="code">Code 301 · metallic</span></div>
       </div>
       <div class="swatch">
-        <div class="chip" style="background:#234B72"></div>
+        <div class="chip met" style="background:#234B72"></div>
         <div class="label"><span class="name">Avusblau met.</span><span class="code">Code 276 · metallic</span><span class="years">M5 icon</span></div>
       </div>
       <div class="swatch">
-        <div class="chip" style="background:#6C6F71"></div>
+        <div class="chip met" style="background:#6C6F71"></div>
         <div class="label"><span class="name">Fjordgrau met.</span><span class="code">Code 310 · metallic</span></div>
       </div>
       <div class="swatch">
@@ -611,57 +370,71 @@ footer.site a:hover{color:var(--ink);border-color:var(--messing-deep)}
 <section class="block" id="galerie">
   <div class="wrap">
     <div class="block-head reveal">
-      <span class="tag">10</span><h2 class="display">Galerie</h2><span class="rule"></span><span class="eyebrow">Own photos</span>
+      <span class="tag">10</span><h2 class="display">Galerie</h2><span class="rule"></span><span class="eyebrow">17 own photos · tap to enlarge</span>
     </div>
-    <div class="gallery">
-      <figure class="reveal"><a href="photos/e34/Gallery/0.jpeg" target="_blank" rel="noopener"><img src="photos/e34/Gallery/thumbs/0.jpeg" alt="BMW E34 gallery photo 1" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e34/Gallery/0_1.jpeg" target="_blank" rel="noopener"><img src="photos/e34/Gallery/thumbs/0_1.jpeg" alt="BMW E34 gallery photo 2" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e34/Gallery/0_2.jpeg" target="_blank" rel="noopener"><img src="photos/e34/Gallery/thumbs/0_2.jpeg" alt="BMW E34 gallery photo 3" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e34/Gallery/1.jpeg" target="_blank" rel="noopener"><img src="photos/e34/Gallery/thumbs/1.jpeg" alt="BMW E34 gallery photo 4" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e34/Gallery/2.jpeg" target="_blank" rel="noopener"><img src="photos/e34/Gallery/thumbs/2.jpeg" alt="BMW E34 gallery photo 5" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e34/Gallery/3.jpeg" target="_blank" rel="noopener"><img src="photos/e34/Gallery/thumbs/3.jpeg" alt="BMW E34 gallery photo 6" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e34/Gallery/5.jpeg" target="_blank" rel="noopener"><img src="photos/e34/Gallery/thumbs/5.jpeg" alt="BMW E34 gallery photo 7" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e34/Gallery/whatsapp_image_2026_07_29_at_10_10_40_1.jpeg" target="_blank" rel="noopener"><img src="photos/e34/Gallery/thumbs/whatsapp_image_2026_07_29_at_10_10_40_1.jpeg" alt="BMW E34 gallery photo 8" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e34/Gallery/whatsapp_image_2026_07_29_at_10_10_40.jpeg" target="_blank" rel="noopener"><img src="photos/e34/Gallery/thumbs/whatsapp_image_2026_07_29_at_10_10_40.jpeg" alt="BMW E34 gallery photo 9" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e34/Gallery/whatsapp_image_2026_07_29_at_10_10_41_1.jpeg" target="_blank" rel="noopener"><img src="photos/e34/Gallery/thumbs/whatsapp_image_2026_07_29_at_10_10_41_1.jpeg" alt="BMW E34 gallery photo 10" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e34/Gallery/whatsapp_image_2026_07_29_at_10_10_41_2.jpeg" target="_blank" rel="noopener"><img src="photos/e34/Gallery/thumbs/whatsapp_image_2026_07_29_at_10_10_41_2.jpeg" alt="BMW E34 gallery photo 11" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e34/Gallery/whatsapp_image_2026_07_29_at_10_10_41_3.jpeg" target="_blank" rel="noopener"><img src="photos/e34/Gallery/thumbs/whatsapp_image_2026_07_29_at_10_10_41_3.jpeg" alt="BMW E34 gallery photo 12" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e34/Gallery/whatsapp_image_2026_07_29_at_10_10_41.jpeg" target="_blank" rel="noopener"><img src="photos/e34/Gallery/thumbs/whatsapp_image_2026_07_29_at_10_10_41.jpeg" alt="BMW E34 gallery photo 13" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e34/Gallery/whatsapp_image_2026_09_01_at_22_23_49.jpeg" target="_blank" rel="noopener"><img src="photos/e34/Gallery/thumbs/whatsapp_image_2026_09_01_at_22_23_49.jpeg" alt="BMW E34 side profile at sunset, BBS wheels" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e34/Gallery/whatsapp_image_2026_09_01_at_22_23_50.jpeg" target="_blank" rel="noopener"><img src="photos/e34/Gallery/thumbs/whatsapp_image_2026_09_01_at_22_23_50.jpeg" alt="BMW E34 owner with the car at sunset" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e34/Gallery/whatsapp_image_2026_09_01_at_22_23_51.jpeg" target="_blank" rel="noopener"><img src="photos/e34/Gallery/thumbs/whatsapp_image_2026_09_01_at_22_23_51.jpeg" alt="BMW E34 owner with the car, roadside sunset" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e34/Gallery/omw.jpeg" target="_blank" rel="noopener"><img src="photos/e34/Gallery/thumbs/omw.jpeg" alt="BMW E34 front three-quarter, fuel stop at dusk" loading="lazy" decoding="async"></a></figure>
+    <div class="gallery" data-group="e34-photos">
+      <figure class="reveal"><a class="ph" href="photos/e34/gallery/0.jpeg"><img src="photos/e34/gallery/thumbs/0.jpeg" alt="Front three-quarter at sunset over open farmland" loading="lazy" decoding="async"><span class="no">01</span><figcaption>Front three-quarter at sunset over open farmland</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e34/gallery/0_1.jpeg"><img src="photos/e34/gallery/thumbs/0_1.jpeg" alt="Golden hour, driver’s door open" loading="lazy" decoding="async"><span class="no">02</span><figcaption>Golden hour, driver’s door open</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e34/gallery/0_2.jpeg"><img src="photos/e34/gallery/thumbs/0_2.jpeg" alt="Front, wet cobblestones in the old town" loading="lazy" decoding="async"><span class="no">03</span><figcaption>Front, wet cobblestones in the old town</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e34/gallery/1.jpeg"><img src="photos/e34/gallery/thumbs/1.jpeg" alt="Front three-quarter on the grass, high summer" loading="lazy" decoding="async"><span class="no">04</span><figcaption>Front three-quarter on the grass, high summer</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e34/gallery/2.jpeg"><img src="photos/e34/gallery/thumbs/2.jpeg" alt="Rear, parked under an old tree" loading="lazy" decoding="async"><span class="no">05</span><figcaption>Rear, parked under an old tree</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e34/gallery/3.jpeg"><img src="photos/e34/gallery/thumbs/3.jpeg" alt="Front, meadow under an overcast sky" loading="lazy" decoding="async"><span class="no">06</span><figcaption>Front, meadow under an overcast sky</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e34/gallery/5.jpeg"><img src="photos/e34/gallery/thumbs/5.jpeg" alt="Cross-spoke alloy, close-up" loading="lazy" decoding="async"><span class="no">07</span><figcaption>Cross-spoke alloy, close-up</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e34/gallery/whatsapp_image_2026_07_29_at_10_10_40_1.jpeg"><img src="photos/e34/gallery/thumbs/whatsapp_image_2026_07_29_at_10_10_40_1.jpeg" alt="Night, under the forecourt neon" loading="lazy" decoding="async"><span class="no">08</span><figcaption>Night, under the forecourt neon</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e34/gallery/whatsapp_image_2026_07_29_at_10_10_40.jpeg"><img src="photos/e34/gallery/thumbs/whatsapp_image_2026_07_29_at_10_10_40.jpeg" alt="Doors open in the meadow" loading="lazy" decoding="async"><span class="no">09</span><figcaption>Doors open in the meadow</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e34/gallery/whatsapp_image_2026_07_29_at_10_10_41_1.jpeg"><img src="photos/e34/gallery/thumbs/whatsapp_image_2026_07_29_at_10_10_41_1.jpeg" alt="Rear three-quarter, village road" loading="lazy" decoding="async"><span class="no">10</span><figcaption>Rear three-quarter, village road</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e34/gallery/whatsapp_image_2026_07_29_at_10_10_41_2.jpeg"><img src="photos/e34/gallery/thumbs/whatsapp_image_2026_07_29_at_10_10_41_2.jpeg" alt="Front, car-park line-up" loading="lazy" decoding="async"><span class="no">11</span><figcaption>Front, car-park line-up</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e34/gallery/whatsapp_image_2026_07_29_at_10_10_41_3.jpeg"><img src="photos/e34/gallery/thumbs/whatsapp_image_2026_07_29_at_10_10_41_3.jpeg" alt="Rear, snow-foam at the wash bay" loading="lazy" decoding="async"><span class="no">12</span><figcaption>Rear, snow-foam at the wash bay</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e34/gallery/whatsapp_image_2026_07_29_at_10_10_41.jpeg"><img src="photos/e34/gallery/thumbs/whatsapp_image_2026_07_29_at_10_10_41.jpeg" alt="Front at night, village street" loading="lazy" decoding="async"><span class="no">13</span><figcaption>Front at night, village street</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e34/gallery/whatsapp_image_2026_09_01_at_22_23_49.jpeg"><img src="photos/e34/gallery/thumbs/whatsapp_image_2026_09_01_at_22_23_49.jpeg" alt="Side profile at sunset" loading="lazy" decoding="async"><span class="no">14</span><figcaption>Side profile at sunset</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e34/gallery/whatsapp_image_2026_09_01_at_22_23_50.jpeg"><img src="photos/e34/gallery/thumbs/whatsapp_image_2026_09_01_at_22_23_50.jpeg" alt="Owner and car, sunset roadside" loading="lazy" decoding="async"><span class="no">15</span><figcaption>Owner and car, sunset roadside</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e34/gallery/whatsapp_image_2026_09_01_at_22_23_51.jpeg"><img src="photos/e34/gallery/thumbs/whatsapp_image_2026_09_01_at_22_23_51.jpeg" alt="Owner and car, last light" loading="lazy" decoding="async"><span class="no">16</span><figcaption>Owner and car, last light</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e34/gallery/omw.jpeg"><img src="photos/e34/gallery/thumbs/omw.jpeg" alt="Front three-quarter, fuel stop at dusk" loading="lazy" decoding="async"><span class="no">17</span><figcaption>Front three-quarter, fuel stop at dusk</figcaption></a></figure>
     </div>
-    <p class="eyebrow" style="margin-top:1.5rem">
-      <a href="e34-restoration.html" style="border-bottom:1px solid var(--messing-deep);color:var(--ink)">Full restoration log — 149 photos →</a>
-      &nbsp;·&nbsp;
-      <a href="e34-restoration-videos.html" style="border-bottom:1px solid var(--messing-deep);color:var(--ink)">Restoration videos — 17 clips →</a>
-    </p>
+    <div class="gallery-foot eyebrow">
+      <a href="e34-restoration.html">Restoration log — 203 photos, 12 chapters →</a>
+      <a href="e34-restoration-videos.html">Restoration videos — 16 clips →</a>
+    </div>
   </div>
 </section>
 
+</main>
+
 <footer class="site">
-  <span>Akte E34 · ZWEI·GARAGE</span>
-  <a href="e30.html">← Previous file: E30 · Alpinweiss</a>
+  <div class="wrap">
+    <nav class="next" aria-label="Previous and next file">
+      <a href="e30.html"><small>← Akte 01</small><strong>E30 · Alpinweiss</strong></a>
+      <a href="e34-restoration.html"><small>Akte 02b →</small><strong>E34 · Restoration log</strong></a>
+    </nav>
+    <div class="brand">
+      <div class="mark">ZWEI<span>·</span>GARAGE</div>
+      <p>Two chassis, one garage: an E30 in Alpinweiss and an E34 in Sterlingsilber, kept on the road by hand.</p>
+    </div>
+    <div>
+      <h4>Akten</h4>
+      <ul>
+        <li><a href="e30.html">E30 · Alpinweiss</a></li>
+        <li><a href="e34.html">E34 · Sterlingsilber</a></li>
+        <li><a href="e34-restoration.html">Restoration photos</a></li>
+        <li><a href="e34-restoration-videos.html">Restoration videos</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Referenz</h4>
+      <ul>
+        <li><a href="diffs.html">Sperre · LSD or open</a></li>
+        <li><a href="history.html">Chronik · generations</a></li>
+        <li><a href="index.html">Index · the pair</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>A private enthusiast site · not affiliated with BMW AG</span>
+      <a href="https://pages.github.com" rel="noopener">Hosted on GitHub Pages</a>
+    </div>
+  </div>
 </footer>
 
-<script>
-// gallery: mark missing photos as empty slots
-document.querySelectorAll('.gallery img').forEach(function(img){
-  img.addEventListener('error', function(){ img.closest('figure').classList.add('empty'); });
-  if (img.complete && img.naturalWidth === 0) img.closest('figure').classList.add('empty');
-});
-// subtle scroll reveal
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-} else {
-  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-}
-
-</script>
+<script src="assets/js/zwei.js" defer></script>
 </body>
 </html>
 

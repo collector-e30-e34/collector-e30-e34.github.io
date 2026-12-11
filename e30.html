@@ -5,326 +5,81 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E30 · Alpinweiss — ZWEI Garage</title>
 <meta name="description" content="BMW E30 technical file: schematic, engines, Getrag gearboxes, chassis, wheels, design notes and photo gallery.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317191C'/%3E%3Cg fill='none' stroke='%23F1EFE8' stroke-width='1.6'%3E%3Ccircle cx='6' cy='16' r='3.6'/%3E%3Ccircle cx='13.4' cy='16' r='2.8'/%3E%3Ccircle cx='18.6' cy='16' r='2.8'/%3E%3Ccircle cx='26' cy='16' r='3.6'/%3E%3C/g%3E%3Cpath d='M3 24h26' stroke='%23C2A878'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#17191C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-/* ================================================================
-   ZWEI — an E30 & E34 garage
-   Palette
-   anthrazit  #17191C   page ground (E34 world)
-   alpinweiss #F1EFE8   paper panel (E30 world)
-   sterling   #A9AEB5   metallic silver
-   blaupause  #8FB4C7   blueprint line
-   messing    #C2A878   single warm accent (brass)
-   hairline   #34383D / #D8D4C8
-   ================================================================ */
-
-:root{
-  --anthrazit:#17191C;
-  --anthrazit-2:#1E2125;
-  --alpinweiss:#F1EFE8;
-  --alpinweiss-2:#E9E6DC;
-  --sterling:#A9AEB5;
-  --sterling-dim:#7C8189;
-  --blaupause:#8FB4C7;
-  --messing:#C2A878;
-  --line-dark:#34383D;
-  --line-light:#D8D4C8;
-  --ink:#1B1D20;
-  --max:1180px;
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-
-body{
-  background:var(--anthrazit);
-  color:var(--alpinweiss);
-  font-family:"Archivo",system-ui,sans-serif;
-  font-size:16px;line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-}
-
-::selection{background:var(--messing);color:var(--alpinweiss)}
-
-a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid var(--blaupause);outline-offset:3px}
-img{max-width:100%;display:block}
-
-/* ---------- type roles ---------- */
-.display{
-  font-family:"Archivo",sans-serif;
-  font-variation-settings:"wdth" 125;
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:.02em;
-  line-height:1.02;
-}
-.eyebrow{
-  font-family:"IBM Plex Mono",monospace;
-  font-size:.72rem;
-  text-transform:uppercase;
-  letter-spacing:.26em;
-  color:var(--sterling-dim);
-}
-.mono{font-family:"IBM Plex Mono",monospace}
-
-/* ---------- header ---------- */
-header.site{
-  position:sticky;top:0;z-index:50;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:.85rem 1.5rem;
-  background:color-mix(in srgb,var(--anthrazit) 88%,transparent);
-  backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line-dark);
-}
-header.site .mark{
-  font-family:"Archivo";font-variation-settings:"wdth" 125;
-  font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;
-}
-header.site .mark span{color:var(--blaupause)}
-header.site nav{display:flex;gap:1.6rem;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
-header.site nav a{color:var(--sterling);border-bottom:1px solid transparent;padding-bottom:2px}
-header.site nav a:hover,header.site nav a[aria-current]{color:var(--alpinweiss);border-color:var(--messing)}
-
-/* ---------- section scaffolding ---------- */
-.wrap{max-width:var(--max);margin:0 auto;padding:0 1.5rem}
-section.block{padding:6.5rem 0;border-bottom:1px solid var(--line-dark)}
-.block-head{display:flex;align-items:baseline;gap:1.25rem;margin-bottom:3rem;flex-wrap:wrap}
-.block-head h2{font-size:clamp(1.5rem,3.2vw,2.2rem)}
-.block-head .rule{flex:1;height:1px;background:var(--line-dark);min-width:60px}
-.block-head .tag{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--blaupause);letter-spacing:.18em}
-
-/* light panels (E30 paper world) */
-.paper{background:var(--alpinweiss);color:var(--ink)}
-.paper section.block{border-color:var(--line-light)}
-.paper .block-head .rule{background:var(--line-light)}
-.paper .eyebrow{color:#8B867A}
-
-/* ---------- spec sheet (Technische Daten) ---------- */
-table.daten{
-  width:100%;border-collapse:collapse;
-  font-family:"IBM Plex Mono",monospace;font-size:.82rem;
-}
-table.daten caption{
-  text-align:left;font-family:"Archivo";font-variation-settings:"wdth" 125;
-  font-weight:600;text-transform:uppercase;letter-spacing:.12em;
-  font-size:.9rem;padding-bottom:.9rem;border-bottom:3px double var(--line-dark);
-}
-.paper table.daten caption{border-color:var(--line-light)}
-table.daten th,table.daten td{
-  text-align:left;padding:.7rem .85rem;vertical-align:top;
-  border-top:1px solid var(--line-dark);
-}
-.paper table.daten th,.paper table.daten td{border-color:var(--line-light)}
-table.daten thead th{
-  font-size:.68rem;text-transform:uppercase;letter-spacing:.16em;
-  color:var(--sterling-dim);border-top:none;padding-top:0;
-}
-table.daten td:last-child,table.daten th:last-child{text-align:right}
-table.daten tr:hover td{background:color-mix(in srgb,var(--messing) 8%,transparent)}
-table.daten .hi{color:var(--messing)}
-
-/* two-column spec layout */
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
-@media (max-width:800px){.cols{grid-template-columns:1fr}}
-
-/* prose */
-.prose{max-width:60ch;font-weight:350;line-height:1.75;color:color-mix(in srgb,currentColor 82%,transparent)}
-.prose p+p{margin-top:1rem}
-.prose strong{color:currentColor}
-
-/* ---------- schema figure ---------- */
-figure.schema{padding:2.5rem 0 1rem}
-figure.schema svg{width:100%;height:auto}
-figure.schema figcaption{
-  font-family:"IBM Plex Mono",monospace;font-size:.7rem;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--sterling-dim);
-  margin-top:1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;
-}
-
-/* ---------- schema photo frame ---------- */
-.schema-photo{position:relative;border:1px solid var(--line-dark);padding:1.6rem;background:var(--anthrazit-2)}
-.paper .schema-photo{border-color:var(--line-light);background:var(--alpinweiss-2)}
-.schema-photo img{width:100%;height:auto;display:block}
-.schema-photo.natural{display:flex;justify-content:center}
-.schema-photo.natural img{width:auto;max-width:100%;height:auto}
-figure.schema .schema-photo{display:flex;align-items:center;justify-content:center;max-height:36rem;overflow:hidden}
-figure.schema .schema-photo img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
-.schema-photo i{position:absolute;width:11px;height:11px;border:1px solid var(--blaupause);opacity:.8}
-.schema-photo i:nth-child(1){top:-1px;left:-1px;border-right:none;border-bottom:none}
-.schema-photo i:nth-child(2){top:-1px;right:-1px;border-left:none;border-bottom:none}
-.schema-photo i:nth-child(3){bottom:-1px;left:-1px;border-right:none;border-top:none}
-.schema-photo i:nth-child(4){bottom:-1px;right:-1px;border-left:none;border-top:none}
-.dim-line{display:flex;align-items:center;gap:.75rem;margin-top:1.1rem;
-  font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.18em;color:var(--blaupause)}
-.dim-line .rule{flex:1;height:1px;background:var(--blaupause);opacity:.45}
-.sheet .schema-photo{padding:1rem}
-
-/* ---------- gallery ---------- */
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-@media (max-width:800px){.gallery{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.gallery{grid-template-columns:1fr}}
-.gallery figure{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--anthrazit-2);content-visibility:auto;contain-intrinsic-size:400px 300px}
-.paper .gallery figure{background:var(--alpinweiss-2)}
-.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.gallery video{width:100%;height:100%;object-fit:cover;background:#000}
-.gallery figure.video-fig::after{
-  content:"▶";position:absolute;top:.5rem;left:.5rem;
-  width:1.6rem;height:1.6rem;border-radius:50%;background:color-mix(in srgb,var(--anthrazit) 70%,transparent);
-  color:var(--alpinweiss);font-size:.7rem;display:flex;align-items:center;justify-content:center;
-  pointer-events:none;
-}
-.gallery figure:hover img{transform:scale(1.03)}
-.gallery figure.empty{
-  border:1px dashed var(--sterling-dim);
-  display:flex;align-items:center;justify-content:center;
-}
-.gallery figure.empty::after{
-  content:attr(data-slot);
-  font-family:"IBM Plex Mono",monospace;font-size:.68rem;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--sterling-dim);
-  text-align:center;padding:1rem;
-}
-.gallery figure.empty img{display:none}
-
-/* ---------- colour swatches ---------- */
-.swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1.5rem 1.1rem}
-.swatch .chip{aspect-ratio:1/1;border:1px solid var(--line-dark)}
-.paper .swatch .chip{border-color:var(--line-light)}
-.swatch.this-car .chip{outline:2px solid var(--messing);outline-offset:3px}
-.swatch .label{margin-top:.6rem;font-family:"IBM Plex Mono",monospace}
-.swatch .name{font-size:.72rem;letter-spacing:.03em;display:block}
-.swatch .code{font-size:.66rem;color:var(--sterling-dim);display:block;margin-top:.2rem}
-.paper .swatch .code{color:#8B867A}
-.swatch .years{font-size:.62rem;color:var(--sterling-dim);display:block;margin-top:.1rem}
-.paper .swatch .years{color:#8B867A}
-.swatch.this-car .name{color:var(--messing)}
-
-/* ---------- trivia / fact cards ---------- */
-.fact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.2rem 1.5rem}
-.fact{padding:1.2rem 1.4rem;border-left:2px solid var(--messing);background:color-mix(in srgb,var(--messing) 7%,transparent)}
-.fact .tag{display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--messing);margin-bottom:.55rem}
-.fact p{font-size:.88rem;line-height:1.65}
-
-/* ---------- footer ---------- */
-footer.site{
-  padding:3rem 1.5rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-  font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--sterling-dim);
-}
-footer.site a{border-bottom:1px solid var(--line-dark)}
-footer.site a:hover{color:var(--alpinweiss);border-color:var(--messing)}
-
-/* ---------- reveal on scroll (subtle, single effect) ---------- */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
-
-/* ---------- chassis plate ---------- */
-.plakette{
-  display:inline-block;position:relative;
-  border:1px solid var(--sterling-dim);
-  padding:1.2rem 2.4rem;margin:1.6rem 0;
-  font-family:"IBM Plex Mono",monospace;
-  background:linear-gradient(145deg,color-mix(in srgb,var(--sterling) 14%,transparent),transparent 60%);
-}
-.plakette .fz{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--sterling-dim);margin-bottom:.45rem}
-.plakette .nr{font-size:clamp(.95rem,2.6vw,1.35rem);letter-spacing:.28em;font-weight:600;color:var(--alpinweiss)}
-.plakette i{position:absolute;width:7px;height:7px;border:1px solid var(--sterling-dim);border-radius:50%}
-.plakette i:nth-child(1){top:6px;left:6px}
-.plakette i:nth-child(2){top:6px;right:6px}
-.plakette i:nth-child(3){bottom:6px;left:6px}
-.plakette i:nth-child(4){bottom:6px;right:6px}
-
-/* ---------- multi-view drawing sheet ---------- */
-.sheet{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2rem;align-items:end;padding:2rem 0 0}
-@media (max-width:800px){.sheet{grid-template-columns:1fr}}
-.sheet svg{width:100%;height:auto}
-.sheet-cap{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-top:1.4rem;
-  font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sterling-dim)}
-
-
-/* paper-page header adaptation */
-body.paper header.site{background:color-mix(in srgb,var(--alpinweiss) 90%,transparent);border-color:var(--line-light)}
-body.paper header.site nav a{color:#6B675C}
-body.paper header.site nav a:hover,body.paper header.site nav a[aria-current]{color:var(--ink)}
-body.paper footer.site{color:#8B867A}
-body.paper footer.site a{border-color:var(--line-light)}
-body.paper footer.site a:hover{color:var(--ink)}
-.car-hero{padding:4.5rem 0 2rem;border-bottom:1px solid var(--line-light)}
-.car-hero h1{font-size:clamp(2.8rem,7vw,5rem)}
-.car-hero .meta{display:flex;gap:2rem;flex-wrap:wrap;margin-top:1rem}
-</style>
+<link rel="stylesheet" href="assets/css/zwei.css">
 </head>
-<body class="paper">
+<body class="t-paper">
 
+<a class="skip" href="#main">Skip to content</a>
 <header class="site">
-  <a class="mark" href="index.html" style="color:var(--ink)">ZWEI<span>·</span>GARAGE</a>
-  <nav>
-    <a href="e30.html" aria-current="page">E30</a>
-    <a href="e34.html">E34</a>
-    <a href="diffs.html">Diffs</a>
-    <a href="history.html">History</a>
-    <a href="index.html">Index</a>
+  <a class="mark" href="index.html" aria-label="ZWEI Garage, home"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="4.2" cy="12" r="3"/><circle cx="10.4" cy="12" r="2.4"/><circle cx="13.6" cy="12" r="2.4"/><circle cx="19.8" cy="12" r="3"/></g></svg>ZWEI<span>·</span>GARAGE</a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+  <nav id="site-nav" aria-label="Main">
+    <a href="index.html"><span class="n">00</span>Index</a>
+    <a href="e30.html" aria-current="page"><span class="n">01</span>E30</a>
+    <a href="e34.html"><span class="n">02</span>E34</a>
+    <a href="e34-restoration.html"><span class="n">02b</span>Restoration</a>
+    <a href="diffs.html"><span class="n">03</span>Diffs</a>
+    <a href="history.html"><span class="n">04</span>History</a>
   </nav>
+  <span class="tacho" aria-hidden="true"></span>
 </header>
 
-<div class="car-hero">
+<main id="main">
+
+<div class="car-hero blueprint">
   <div class="wrap">
-    <div class="eyebrow">Akte 01 · 3er Reihe · 1982 – 1994</div>
+    <div class="eyebrow hero-kicker">Akte 01 · 3er Reihe · 1982 – 1994</div>
     <h1 class="display">E30 · Alpinweiss</h1>
     <div class="meta eyebrow">
       <span>Paint code 146</span><span>Body: two-door saloon</span><span>Drafted in Munich, kept in Romania</span>
     </div>
+    <dl class="kenn reveal">
+      <div class="hi"><dt>Motor</dt><dd>M52B28<small>swap</small></dd></div>
+      <div><dt>Hubraum</dt><dd>2 793<small>cc</small></dd></div>
+      <div><dt>Radstand</dt><dd>2 570<small>mm</small></dd></div>
+      <div><dt>Lochkreis</dt><dd>4 × 100</dd></div>
+      <div><dt>Hinterachse</dt><dd>15°<small>semi-trailing</small></dd></div>
+      <div><dt>Lack</dt><dd>146<small>Alpinweiss</small></dd></div>
+    </dl>
     <figure class="schema reveal" style="color:var(--ink)">
       <div class="schema-photo">
         <i></i><i></i><i></i><i></i>
-        <img src="photos/e30/thumbs/whatsapp_image_2026_07_29_at_11_41_48_1.jpeg" alt="BMW E30 front three-quarter photo" loading="lazy" decoding="async">
+        <img src="photos/e30/gallery/thumbs/whatsapp_image_2026_09_02_at_22_56_10_1.jpeg" alt="BMW E30 front three-quarter, high on the Transfăgărășan mountain road" fetchpriority="high" decoding="async">
       </div>
       <div class="dim-line"><span class="rule"></span><span>BREITE 1 645 MM</span><span class="rule"></span></div>
-      <figcaption><span>Fig. 1 — Vorderansicht / front three-quarter</span></figcaption>
+      <figcaption><span>Fig. 1 — Vorderansicht / front three-quarter, Transfăgărășan</span></figcaption>
     </figure>
-    <div class="sheet reveal" style="color:var(--ink)">
-      <div class="schema-photo">
-        <i></i><i></i><i></i><i></i>
-        <img src="photos/e30/blueprint_plan.png" alt="BMW E30 plan view technical blueprint" loading="lazy" decoding="async">
-      </div>
-      <div class="schema-photo">
-        <i></i><i></i><i></i><i></i>
-        <img src="photos/e30/blueprint_lateral.png" alt="BMW E30 side profile technical blueprint" loading="lazy" decoding="async">
-      </div>
-      <div class="schema-photo">
-        <i></i><i></i><i></i><i></i>
-        <img src="photos/e30/blueprint_rear.png" alt="BMW E30 rear view technical blueprint" loading="lazy" decoding="async">
-      </div>
+    <div class="sheet blueprint reveal">
+      <div class="view"><img src="photos/e30/blueprints/side.png" alt="BMW E30 side view, technical drawing" loading="lazy" decoding="async"><span>Fig. 2 — Seitenansicht / side</span></div>
+      <div class="view"><img src="photos/e30/blueprints/front.png" alt="BMW E30 front view, technical drawing" loading="lazy" decoding="async"><span>Fig. 3 — Vorderansicht / front</span></div>
+      <div class="view"><img src="photos/e30/blueprints/plan.png" alt="BMW E30 plan view, technical drawing" loading="lazy" decoding="async"><span>Fig. 4 — Draufsicht / plan</span></div>
+      <div class="view"><img src="photos/e30/blueprints/rear.png" alt="BMW E30 rear view, technical drawing" loading="lazy" decoding="async"><span>Fig. 5 — Heckansicht / rear</span></div>
+      <span class="stamp">Blatt 1 / 1 · M 1:50</span>
     </div>
-    <div class="sheet-cap">
-      <span>Fig. 2 — Draufsicht / plan · Fig. 3 — Seitenansicht / side · Fig. 4 — Heckansicht / rear</span>
-      <span>Blueprint: Hamster3D</span>
-
-    </div>
+    <div class="sheet-cap"><span>Four-view drawing · Hamster3D plate</span><span>Blueprint: Hamster3D</span></div>
   </div>
 </div>
+
+<nav class="subnav" aria-label="Sections"><div class="wrap"><a href="#motor"><span class="n">02</span>Motor</a><a href="#getriebe"><span class="n">03</span>Getriebe</a><a href="#fahrwerk"><span class="n">04</span>Fahrwerk</a><a href="#raeder"><span class="n">05</span>Räder</a><a href="#design"><span class="n">06</span>Design</a><a href="#farben"><span class="n">07</span>Farben</a><a href="#kuriositaeten"><span class="n">08</span>Kuriositäten</a><a href="#galerie"><span class="n">09</span>Galerie</a></div></nav>
 
 <section class="block" id="motor">
   <div class="wrap">
     <div class="block-head reveal">
       <span class="tag">02</span><h2 class="display">Motor</h2><span class="rule"></span><span class="eyebrow">Engines</span>
     </div>
-    <div class="prose reveal" style="margin-bottom:2.5rem">
+    <div class="prose reveal mb-m">
       <p>The E30 range ran on three engine families: the veteran <strong>M10</strong> four,
       the small-block <strong>M40/M42</strong> fours that replaced it, and the belt-driven
       <strong>M20</strong> "baby six" — the engine that gave the 325i its reputation. All of
       them sit longitudinally, canted 30° to the right, driving the rear wheels
       the way nature intended.</p>
     </div>
-    <table class="daten reveal">
+    <div class="table-scroll"><table class="daten reveal">
       <caption>Motorenprogramm</caption>
       <thead><tr><th>Model</th><th>Engine</th><th>Layout</th><th>Displacement</th><th>Output</th></tr></thead>
       <tbody>
@@ -337,8 +92,8 @@ body.paper footer.site a:hover{color:var(--ink)}
         <tr><td>324td</td><td>M21D24</td><td>I6 turbodiesel</td><td>2 443 cc</td><td>115 hp</td></tr>
         <tr><td>M3</td><td>S14B23</td><td>I4, DOHC 16v</td><td>2 302 cc</td><td>195 – 215 hp</td></tr>
       </tbody>
-    </table>
-    <div class="prose reveal" style="margin-top:1.5rem">
+    </table></div>
+    <div class="prose reveal mt-m">
       <p><strong>This particular car</strong> has since been swapped to the <strong>M52B28</strong> —
       2.8 litres of later, VANOS-equipped six out of the E36/E39 parts bin, in place of the
       original four. More displacement and a stiffer bottom end than anything the M10/M20
@@ -364,11 +119,11 @@ body.paper footer.site a:hover{color:var(--ink)}
         the sixes — 25 % lock on the 325i, a stronger 40 % unit standard on
         the M3 — worth hunting for on any car that isn't one. The full
         cross-model diff picture, LSD or open, is on the
-        <a href="diffs.html#dreier" style="border-bottom:1px solid var(--messing)">Diffs page</a>.</p>
+        <a href="diffs.html#dreier">Diffs page</a>.</p>
       </div>
     </div>
     <div>
-      <table class="daten reveal" style="margin-top:1rem">
+      <table class="daten reveal mt-s">
         <caption>Kraftübertragung</caption>
         <thead><tr><th>Unit</th><th>Type</th><th>Fitted to</th></tr></thead>
         <tbody>
@@ -429,7 +184,7 @@ body.paper footer.site a:hover{color:var(--ink)}
         BBS cross-spoke baskets that define the look of the car.</p>
       </div>
     </div>
-    <table class="daten reveal" style="margin-top:1rem">
+    <table class="daten reveal mt-s">
       <caption>Radkatalog</caption>
       <thead><tr><th>Wheel</th><th>Size</th><th>Note</th></tr></thead>
       <tbody>
@@ -464,7 +219,7 @@ body.paper footer.site a:hover{color:var(--ink)}
     <div class="block-head reveal">
       <span class="tag">07</span><h2 class="display">Farben</h2><span class="rule"></span><span class="eyebrow">Lackierungen</span>
     </div>
-    <div class="prose reveal" style="margin-bottom:2.5rem">
+    <div class="prose reveal mb-m">
       <p>BMW ran an enormous colour book across 1982 – 1994 — flat solids for the
       value-conscious, deep metallics for everyone else. A dozen highlights below,
       spanning the whole production run. Swatches are close approximations only:
@@ -492,31 +247,31 @@ body.paper footer.site a:hover{color:var(--ink)}
         <div class="label"><span class="name">Gazellenbeige</span><span class="code">Code 128 · solid</span><span class="years">1984 – 1987</span></div>
       </div>
       <div class="swatch">
-        <div class="chip" style="background:#8F7852"></div>
+        <div class="chip met" style="background:#8F7852"></div>
         <div class="label"><span class="name">Bronzitbeige met.</span><span class="code">Code 139 · metallic</span><span class="years">1982 – 1990</span></div>
       </div>
       <div class="swatch">
-        <div class="chip" style="background:#202126"></div>
+        <div class="chip met" style="background:#202126"></div>
         <div class="label"><span class="name">Diamantschwarz met.</span><span class="code">Code 181 · metallic</span><span class="years">1989 – 1994</span></div>
       </div>
       <div class="swatch">
-        <div class="chip" style="background:#64737A"></div>
+        <div class="chip met" style="background:#64737A"></div>
         <div class="label"><span class="name">Delphin met.</span><span class="code">Code 184 · metallic</span><span class="years">1984 – 1990</span></div>
       </div>
       <div class="swatch">
-        <div class="chip" style="background:#2C5240"></div>
+        <div class="chip met" style="background:#2C5240"></div>
         <div class="label"><span class="name">Malachitgrün met.</span><span class="code">Code 205 · metallic</span><span class="years">1986 – 1991</span></div>
       </div>
       <div class="swatch">
-        <div class="chip" style="background:#7E2A28"></div>
+        <div class="chip met" style="background:#7E2A28"></div>
         <div class="label"><span class="name">Calypsorot met.</span><span class="code">Code 252 · metallic</span><span class="years">1989 – 1994</span></div>
       </div>
       <div class="swatch">
-        <div class="chip" style="background:#9A9D9C"></div>
+        <div class="chip met" style="background:#9A9D9C"></div>
         <div class="label"><span class="name">Granitsilber met.</span><span class="code">Code 237 · metallic</span><span class="years">1990 – 1994</span></div>
       </div>
       <div class="swatch">
-        <div class="chip" style="background:#1B3350"></div>
+        <div class="chip met" style="background:#1B3350"></div>
         <div class="label"><span class="name">Macaoblau met.</span><span class="code">Code 250 · metallic</span><span class="years">1988 – 1991</span></div>
       </div>
     </div>
@@ -577,66 +332,83 @@ body.paper footer.site a:hover{color:var(--ink)}
 <section class="block" id="galerie">
   <div class="wrap">
     <div class="block-head reveal">
-      <span class="tag">09</span><h2 class="display">Galerie</h2><span class="rule"></span><span class="eyebrow">Own photos</span>
+      <span class="tag">09</span><h2 class="display">Galerie</h2><span class="rule"></span><span class="eyebrow">23 own photos · tap to enlarge</span>
     </div>
-    <div class="gallery">
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_07_29_at_11_41_48.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_07_29_at_11_41_48.jpeg" alt="BMW E30 front three-quarter, dealer lot" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_07_29_at_11_41_48_1.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_07_29_at_11_41_48_1.jpeg" alt="BMW E30 front three-quarter, dealer lot" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_07_29_at_11_41_48_2.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_07_29_at_11_41_48_2.jpeg" alt="BMW E30 front three-quarter, alternate angle" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_07_29_at_11_41_48_3.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_07_29_at_11_41_48_3.jpeg" alt="BMW E30 rear three-quarter" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_07_29_at_11_41_48_4.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_07_29_at_11_41_48_4.jpeg" alt="BMW E30 rear three-quarter, dual exhaust" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_07_29_at_11_41_49.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_07_29_at_11_41_49.jpeg" alt="BMW E30 interior, steering wheel and dash" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_07_29_at_11_41_49_1.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_07_29_at_11_41_49_1.jpeg" alt="BMW E30 interior, center console and shifter" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_07_29_at_11_41_49_2.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_07_29_at_11_41_49_2.jpeg" alt="BMW E30 on the road, drifting" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_07_29_at_11_41_49_3.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_07_29_at_11_41_49_3.jpeg" alt="BMW E30 underbody, differential detail" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/rimes.jpg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/rimes.jpg" alt="BMW E30 wheel and tyre detail" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/suspension.jpg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/suspension.jpg" alt="BMW E30 rear suspension, coilover detail" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/underneath.jpg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/underneath.jpg" alt="BMW E30 underneath, differential and exhaust" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/59dae230_eae8_4907_84b1_b1e757293849.jfif" target="_blank" rel="noopener"><img src="photos/e30/thumbs/59dae230_eae8_4907_84b1_b1e757293849.jpg" alt="BMW E30 front three-quarter, parking garage" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_07_29_at_12_02_55.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_07_29_at_12_02_55.jpeg" alt="BMW E30 O.Z. Racing wheel and tyre close-up" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_07_29_at_12_02_55_1.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_07_29_at_12_02_55_1.jpeg" alt="BMW E30 rear axle, springs and shock detail" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_07_29_at_12_02_55_2.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_07_29_at_12_02_55_2.jpeg" alt="BMW E30 underneath, rear differential and exhaust" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_09_02_at_22_56_08.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_09_02_at_22_56_08.jpeg" alt="BMW E30 side profile, parking garage" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_09_02_at_22_56_09.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_09_02_at_22_56_09.jpeg" alt="BMW E30 front view at night, city street" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_09_02_at_22_56_10.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_09_02_at_22_56_10.jpeg" alt="BMW E30 rear three-quarter, Transfăgărășan mountain road" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_09_02_at_22_56_10_1.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_09_02_at_22_56_10_1.jpeg" alt="BMW E30 front three-quarter, mountain pass" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_09_02_at_22_56_10_2.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_09_02_at_22_56_10_2.jpeg" alt="BMW E30 front, Transfăgărășan valley overlook" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_09_02_at_22_56_10_3.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_09_02_at_22_56_10_3.jpeg" alt="BMW E30 rear, dual exhaust, mountain roadside" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_09_02_at_22_56_10_4.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_09_02_at_22_56_10_4.jpeg" alt="BMW E30 front, foam wash at the car wash" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_09_02_at_22_56_11.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_09_02_at_22_56_11.jpeg" alt="BMW E30 front, car wash bay at sunset" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_09_02_at_22_56_11_1.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_09_02_at_22_56_11_1.jpeg" alt="BMW E30 rear, car wash bay at sunset" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal"><a href="photos/e30/whatsapp_image_2026_09_02_at_22_56_11_2.jpeg" target="_blank" rel="noopener"><img src="photos/e30/thumbs/whatsapp_image_2026_09_02_at_22_56_11_2.jpeg" alt="BMW E30 rear with dual exhaust, foam on the car wash floor" loading="lazy" decoding="async"></a></figure>
-      <figure class="reveal video-fig"><video src="photos/e30/WhatsApp%20Video%202026-07-29%20at%2012.02.17.mp4" controls preload="none"></video></figure>
-      <figure class="reveal video-fig"><video src="photos/e30/WhatsApp%20Video%202026-07-29%20at%2012.03.14.mp4" controls preload="none"></video></figure>
-      <figure class="reveal video-fig"><video src="photos/e30/WhatsApp%20Video%202026-07-29%20at%2012.04.17.mp4" controls preload="none"></video></figure>
-      <figure class="reveal video-fig"><video src="photos/e30/WhatsApp%20Video%202026-07-29%20at%2012.05.18.mp4" controls preload="none"></video></figure>
-      <figure class="reveal video-fig"><video src="photos/e30/WhatsApp%20Video%202026-07-29%20at%2012.07.56.mp4" controls preload="none"></video></figure>
+    <div class="gallery" data-group="e30-photos">
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_07_29_at_11_41_48.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_07_29_at_11_41_48.jpeg" alt="BMW E30 front three-quarter, dealer lot" loading="lazy" decoding="async"><span class="no">01</span><figcaption>BMW E30 front three-quarter, dealer lot</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_07_29_at_11_41_48_1.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_07_29_at_11_41_48_1.jpeg" alt="BMW E30 front three-quarter, dealer lot" loading="lazy" decoding="async"><span class="no">02</span><figcaption>BMW E30 front three-quarter, dealer lot</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_07_29_at_11_41_48_2.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_07_29_at_11_41_48_2.jpeg" alt="BMW E30 front three-quarter, alternate angle" loading="lazy" decoding="async"><span class="no">03</span><figcaption>BMW E30 front three-quarter, alternate angle</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_07_29_at_11_41_48_3.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_07_29_at_11_41_48_3.jpeg" alt="BMW E30 rear three-quarter" loading="lazy" decoding="async"><span class="no">04</span><figcaption>BMW E30 rear three-quarter</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_07_29_at_11_41_48_4.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_07_29_at_11_41_48_4.jpeg" alt="BMW E30 rear three-quarter, dual exhaust" loading="lazy" decoding="async"><span class="no">05</span><figcaption>BMW E30 rear three-quarter, dual exhaust</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_07_29_at_11_41_49.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_07_29_at_11_41_49.jpeg" alt="BMW E30 interior, steering wheel and dash" loading="lazy" decoding="async"><span class="no">06</span><figcaption>BMW E30 interior, steering wheel and dash</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_07_29_at_11_41_49_1.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_07_29_at_11_41_49_1.jpeg" alt="BMW E30 interior, center console and shifter" loading="lazy" decoding="async"><span class="no">07</span><figcaption>BMW E30 interior, center console and shifter</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_07_29_at_11_41_49_2.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_07_29_at_11_41_49_2.jpeg" alt="BMW E30 on the road, drifting" loading="lazy" decoding="async"><span class="no">08</span><figcaption>BMW E30 on the road, drifting</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_07_29_at_11_41_49_3.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_07_29_at_11_41_49_3.jpeg" alt="BMW E30 underbody, differential detail" loading="lazy" decoding="async"><span class="no">09</span><figcaption>BMW E30 underbody, differential detail</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_07_29_at_12_02_55.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_07_29_at_12_02_55.jpeg" alt="BMW E30 wheel and tyre detail" loading="lazy" decoding="async"><span class="no">10</span><figcaption>BMW E30 wheel and tyre detail</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_07_29_at_12_02_55_1.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_07_29_at_12_02_55_1.jpeg" alt="BMW E30 rear suspension, coilover detail" loading="lazy" decoding="async"><span class="no">11</span><figcaption>BMW E30 rear suspension, coilover detail</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_07_29_at_12_02_55_2.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_07_29_at_12_02_55_2.jpeg" alt="BMW E30 underneath, differential and exhaust" loading="lazy" decoding="async"><span class="no">12</span><figcaption>BMW E30 underneath, differential and exhaust</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/59dae230_eae8_4907_84b1_b1e757293849.jpeg"><img src="photos/e30/gallery/thumbs/59dae230_eae8_4907_84b1_b1e757293849.jpeg" alt="BMW E30 front three-quarter, parking garage" loading="lazy" decoding="async"><span class="no">13</span><figcaption>BMW E30 front three-quarter, parking garage</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_09_02_at_22_56_08.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_09_02_at_22_56_08.jpeg" alt="BMW E30 side profile, parking garage" loading="lazy" decoding="async"><span class="no">14</span><figcaption>BMW E30 side profile, parking garage</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_09_02_at_22_56_09.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_09_02_at_22_56_09.jpeg" alt="BMW E30 front view at night, city street" loading="lazy" decoding="async"><span class="no">15</span><figcaption>BMW E30 front view at night, city street</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_09_02_at_22_56_10.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_09_02_at_22_56_10.jpeg" alt="BMW E30 rear three-quarter, Transfăgărășan mountain road" loading="lazy" decoding="async"><span class="no">16</span><figcaption>BMW E30 rear three-quarter, Transfăgărășan mountain road</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_09_02_at_22_56_10_1.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_09_02_at_22_56_10_1.jpeg" alt="BMW E30 front three-quarter, mountain pass" loading="lazy" decoding="async"><span class="no">17</span><figcaption>BMW E30 front three-quarter, mountain pass</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_09_02_at_22_56_10_2.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_09_02_at_22_56_10_2.jpeg" alt="BMW E30 front, Transfăgărășan valley overlook" loading="lazy" decoding="async"><span class="no">18</span><figcaption>BMW E30 front, Transfăgărășan valley overlook</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_09_02_at_22_56_10_3.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_09_02_at_22_56_10_3.jpeg" alt="BMW E30 rear, dual exhaust, mountain roadside" loading="lazy" decoding="async"><span class="no">19</span><figcaption>BMW E30 rear, dual exhaust, mountain roadside</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_09_02_at_22_56_10_4.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_09_02_at_22_56_10_4.jpeg" alt="BMW E30 front, foam wash at the car wash" loading="lazy" decoding="async"><span class="no">20</span><figcaption>BMW E30 front, foam wash at the car wash</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_09_02_at_22_56_11.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_09_02_at_22_56_11.jpeg" alt="BMW E30 front, car wash bay at sunset" loading="lazy" decoding="async"><span class="no">21</span><figcaption>BMW E30 front, car wash bay at sunset</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_09_02_at_22_56_11_1.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_09_02_at_22_56_11_1.jpeg" alt="BMW E30 rear, car wash bay at sunset" loading="lazy" decoding="async"><span class="no">22</span><figcaption>BMW E30 rear, car wash bay at sunset</figcaption></a></figure>
+      <figure class="reveal"><a class="ph" href="photos/e30/gallery/whatsapp_image_2026_09_02_at_22_56_11_2.jpeg"><img src="photos/e30/gallery/thumbs/whatsapp_image_2026_09_02_at_22_56_11_2.jpeg" alt="BMW E30 rear with dual exhaust, foam on the car wash floor" loading="lazy" decoding="async"><span class="no">23</span><figcaption>BMW E30 rear with dual exhaust, foam on the car wash floor</figcaption></a></figure>
+    </div>
+    <div class="block-head reveal" style="margin-top:4.5rem">
+      <span class="tag">09b</span><h2 class="display">Film</h2><span class="rule"></span><span class="eyebrow">5 clips · tap to play</span>
+    </div>
+    <div class="gallery" data-group="e30-video">
+      <figure class="reveal"><a class="ph vid" href="photos/e30/videos/whatsapp_video_2026_07_29_at_12_02_17.mp4"><video data-src="photos/e30/videos/whatsapp_video_2026_07_29_at_12_02_17.mp4" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><span class="play"></span><span class="no">CLIP 01</span><figcaption>E30 on film · 29.07.2026 · 26:07:29</figcaption></a></figure>
+      <figure class="reveal"><a class="ph vid" href="photos/e30/videos/whatsapp_video_2026_07_29_at_12_03_14.mp4"><video data-src="photos/e30/videos/whatsapp_video_2026_07_29_at_12_03_14.mp4" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><span class="play"></span><span class="no">CLIP 02</span><figcaption>E30 on film · 29.07.2026 · 26:07:29</figcaption></a></figure>
+      <figure class="reveal"><a class="ph vid" href="photos/e30/videos/whatsapp_video_2026_07_29_at_12_04_17.mp4"><video data-src="photos/e30/videos/whatsapp_video_2026_07_29_at_12_04_17.mp4" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><span class="play"></span><span class="no">CLIP 03</span><figcaption>E30 on film · 29.07.2026 · 26:07:29</figcaption></a></figure>
+      <figure class="reveal"><a class="ph vid" href="photos/e30/videos/whatsapp_video_2026_07_29_at_12_05_18.mp4"><video data-src="photos/e30/videos/whatsapp_video_2026_07_29_at_12_05_18.mp4" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><span class="play"></span><span class="no">CLIP 04</span><figcaption>E30 on film · 29.07.2026 · 26:07:29</figcaption></a></figure>
+      <figure class="reveal"><a class="ph vid" href="photos/e30/videos/whatsapp_video_2026_07_29_at_12_07_56.mp4"><video data-src="photos/e30/videos/whatsapp_video_2026_07_29_at_12_07_56.mp4" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><span class="play"></span><span class="no">CLIP 05</span><figcaption>E30 on film · 29.07.2026 · 26:07:29</figcaption></a></figure>
     </div>
   </div>
 </section>
 
+</main>
+
 <footer class="site">
-  <span>Akte E30 · ZWEI·GARAGE</span>
-  <a href="e34.html">Next file: E34 · Sterlingsilber →</a>
+  <div class="wrap">
+    <nav class="next" aria-label="Previous and next file">
+      <a href="index.html"><small>← Index</small><strong>The pair</strong></a>
+      <a href="e34.html"><small>Akte 02 →</small><strong>E34 · Sterlingsilber</strong></a>
+    </nav>
+    <div class="brand">
+      <div class="mark">ZWEI<span>·</span>GARAGE</div>
+      <p>Two chassis, one garage: an E30 in Alpinweiss and an E34 in Sterlingsilber, kept on the road by hand.</p>
+    </div>
+    <div>
+      <h4>Akten</h4>
+      <ul>
+        <li><a href="e30.html">E30 · Alpinweiss</a></li>
+        <li><a href="e34.html">E34 · Sterlingsilber</a></li>
+        <li><a href="e34-restoration.html">Restoration photos</a></li>
+        <li><a href="e34-restoration-videos.html">Restoration videos</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Referenz</h4>
+      <ul>
+        <li><a href="diffs.html">Sperre · LSD or open</a></li>
+        <li><a href="history.html">Chronik · generations</a></li>
+        <li><a href="index.html">Index · the pair</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>A private enthusiast site · not affiliated with BMW AG</span>
+      <a href="https://pages.github.com" rel="noopener">Hosted on GitHub Pages</a>
+    </div>
+  </div>
 </footer>
 
-<script>
-// gallery: mark missing photos as empty slots
-document.querySelectorAll('.gallery img').forEach(function(img){
-  img.addEventListener('error', function(){ img.closest('figure').classList.add('empty'); });
-  if (img.complete && img.naturalWidth === 0) img.closest('figure').classList.add('empty');
-});
-// subtle scroll reveal
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-} else {
-  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
-}
-
-</script>
+<script src="assets/js/zwei.js" defer></script>
 </body>
 </html>
 
